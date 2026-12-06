@@ -1731,7 +1731,7 @@ LEEDS_HIKING_CLUBS = [
         'paginator_strategy': None,
         'paginator_selector': None,
         'hiking_club_name': 'Gritstone Club',
-        'hiking_club_id': 5,
+        'hiking_club_id': 1789,
         'base_url': 'https://gritstoneclub.org.uk',
         'url': 'https://gritstoneclub.org.uk/events/list/',
         # UNVERIFIED selector: looks like The Events Calendar (tribe) plugin. Check in browser.
