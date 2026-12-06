@@ -37,7 +37,7 @@ SLOVENIAN_HIKING_CLUBS = [
         'hiking_club_id': 4,
         'base_url':'https://www.pd-ljmatica.si',            
         'url':'https://www.pd-ljmatica.si/dogodki/', 
-        'event_css': 'tribe-events-calendar-list__event-details', 
+        'event_css': '.tribe-events-calendar-list__event-details',
         'detail_css': ''
     },
     # {
@@ -1708,20 +1708,57 @@ SACRAMENTO_HIKING_CLUBS = [
     },
 ]
 
-CONFIG_DATA = BELGRADE_HIKING_CLUBS
-CONFIG_DATA += NS_HIKING_CLUBS
-CONFIG_DATA += MANCHESTER_HIKING_CLUBS_CONFIG
-CONFIG_DATA += CROATIAN_HIKING_CLUBS
+LEEDS_HIKING_CLUBS = [
+    {
+        'country': 'United Kingdom',
+        'location_id': 905,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'Leeds Mountaineering Club',
+        'hiking_club_id': 1788,
+        'base_url': 'https://www.leedsmc.org',
+        'url': 'https://www.leedsmc.org/calendar',
+        # UNVERIFIED selector: events are rows of a table (Date, What & Where, Links, Notes). Check in browser.
+        'event_css': 'table tbody tr',
+        'detail_css': '',
+        'link_fallback': True,
+    },
+    {
+        'country': 'United Kingdom',
+        'location_id': 905,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'Gritstone Club',
+        'hiking_club_id': 5,
+        'base_url': 'https://gritstoneclub.org.uk',
+        'url': 'https://gritstoneclub.org.uk/events/list/',
+        # UNVERIFIED selector: looks like The Events Calendar (tribe) plugin. Check in browser.
+        'event_css': 'article.tribe-events-calendar-list__event .tribe-events-calendar-list__event-details',
+        'detail_css': '',
+        'link_fallback': True,
+    },
+    # Not added (no scrapable HTML event list): Leeds University Union Hiking Club (luuhc.com, embedded Google Calendar),
+    # Leeds Group of the Ramblers (ramblers.org.uk/leeds, no list page), Yorkshire Ramblers' Club (yrc.org.uk, yearly PDF).
+]
+
+# CONFIG_DATA = BELGRADE_HIKING_CLUBS
+# CONFIG_DATA += NS_HIKING_CLUBS
+# CONFIG_DATA += MANCHESTER_HIKING_CLUBS_CONFIG
+# CONFIG_DATA += CROATIAN_HIKING_CLUBS
 # CONFIG_DATA += SYDNEY_HIKING_CLUBS_CONFIG
 # CONFIG_DATA += NEW_WEBSITES
-CONFIG_DATA += LONDON_HIKING_CLUBS
-CONFIG_DATA += SAN_DIEGO_HIKING_CLUBS
-CONFIG_DATA += SUBOTICA_HIKING_CLUBS
-CONFIG_DATA += ATHENS_HIKING_CLUBS
-CONFIG_DATA += BERLIN_HIKING_CLUBS
-CONFIG_DATA += PARIS_HIKING_CLUBS
-CONFIG_DATA += BUDAPEST_HIKING_CLUBS
-CONFIG_DATA += RIO_HIKING_CLUBS
+# CONFIG_DATA += LONDON_HIKING_CLUBS
+# CONFIG_DATA += SAN_DIEGO_HIKING_CLUBS
+# CONFIG_DATA += SUBOTICA_HIKING_CLUBS
+# CONFIG_DATA += ATHENS_HIKING_CLUBS
+# CONFIG_DATA += BERLIN_HIKING_CLUBS
+# CONFIG_DATA += PARIS_HIKING_CLUBS
+# CONFIG_DATA += BUDAPEST_HIKING_CLUBS
+# CONFIG_DATA += RIO_HIKING_CLUBS
 # CONFIG_DATA += LOS_ANGELES_HIKING_CLUBS
 # CONFIG_DATA += SAN_FRANCISCO_HIKING_CLUBS
 # CONFIG_DATA += SACRAMENTO_HIKING_CLUBS
+CONFIG_DATA = LEEDS_HIKING_CLUBS
+# # enable once location_id, hiking_club_id and selectors are set

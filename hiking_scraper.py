@@ -213,10 +213,9 @@ class HikingScraper:
     def format_event(self, basic_event_dict, item):
         hiking_club_id = item['hiking_club_id']
         event_dict = basic_event_dict
-        if (
-            not event_dict.get('link')
-        ):
+        if not event_dict.get('link') and not item.get('link_fallback'):
             return None
+
         if not event_dict.get('start_date', None):
             return None
 

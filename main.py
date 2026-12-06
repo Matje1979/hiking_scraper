@@ -63,7 +63,7 @@ async def main():
     for item in CONFIG_DATA:
         hikes = NewHikesList()
 
-        # if item['hiking_club_id'] not in [298]:
+        # if item['hiking_club_id'] not in []:
         #     continue
         # import pdb; pdb.set_trace()
         if item.get('multipage') == True:
@@ -130,6 +130,7 @@ async def main():
 
         print(f"Finished scraping {item.get('hiking_club_name', 'unknown')}!")
         print(f"Sending {len(hikes.hikes)} hikes to {API_URL}...")
+
         try:
             response = requests.post(
                 API_URL,
