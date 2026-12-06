@@ -1743,6 +1743,43 @@ LEEDS_HIKING_CLUBS = [
     # Leeds Group of the Ramblers (ramblers.org.uk/leeds, no list page), Yorkshire Ramblers' Club (yrc.org.uk, yearly PDF).
 ]
 
+NEW_YORK_CITY_CLUBS = [
+    {
+        'country': 'United States',
+        'location_id': 807,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'The New York Ramblers',
+        'hiking_club_id': 1790,  # id from the earlier commented-out entry in NEW_WEBSITES
+        'base_url': 'https://www.nyramblers.org',
+        'url': 'https://www.nyramblers.org/schedule/',
+        # Selector reused from the earlier commented-out entry. Events are text blocks under month headings.
+        'event_css': '.post-entry .section',
+        'detail_css': '',
+        'link_fallback': True,
+    },
+    {
+        'country': 'United States',
+        'location_id': 807,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'Chinese Mountain Club of New York',
+        'hiking_club_id': 1791,
+        'base_url': 'https://www.cmcny.org',
+        'url': 'https://www.cmcny.org/php7/outing_schedule.php',
+        # Each hike is one <b> line: "Saturday 12/5/2026 - Lake Kanawauke - Black Rock Mountain Hike 7 - 12 Miles / Level B & C".
+        # No wrapper element exists, so select only bold text that contains a date ("/20" as in 12/5/2026).
+        # Meeting point and leaders sit outside the <b> and are not captured. UNVERIFIED on the full page.
+        'event_css': 'b:-soup-contains("/20")',
+        'detail_css': '',
+        'link_fallback': True,
+    },
+    # Not added: AMC New York-North Jersey (events live in the JS-rendered AMC Outdoors Connector app, activities.outdoors.org),
+    # Sierra Club NYC Group (sierraclub.org blocks automated requests with Imperva "Error 16").
+]
+
 # CONFIG_DATA = BELGRADE_HIKING_CLUBS
 # CONFIG_DATA += NS_HIKING_CLUBS
 # CONFIG_DATA += MANCHESTER_HIKING_CLUBS_CONFIG
@@ -1760,5 +1797,6 @@ LEEDS_HIKING_CLUBS = [
 # CONFIG_DATA += LOS_ANGELES_HIKING_CLUBS
 # CONFIG_DATA += SAN_FRANCISCO_HIKING_CLUBS
 # CONFIG_DATA += SACRAMENTO_HIKING_CLUBS
-CONFIG_DATA = LEEDS_HIKING_CLUBS
+# CONFIG_DATA += LEEDS_HIKING_CLUBS
+CONFIG_DATA = NEW_YORK_CITY_CLUBS
 # # enable once location_id, hiking_club_id and selectors are set

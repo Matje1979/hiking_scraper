@@ -130,7 +130,7 @@ async def main():
 
         print(f"Finished scraping {item.get('hiking_club_name', 'unknown')}!")
         print(f"Sending {len(hikes.hikes)} hikes to {API_URL}...")
-
+        # print(hikes.hikes)
         try:
             response = requests.post(
                 API_URL,
