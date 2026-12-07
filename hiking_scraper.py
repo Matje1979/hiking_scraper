@@ -103,7 +103,7 @@ class HikingScraper:
 
             - start_date:
             The event start date in YYYY-MM-DD format.
-            If the year is missing, assume 2026.
+            If the year is missing, assume {date.today().year}.
             Note: This announcement is from a club based in {country}. 
             Please use the standard date formatting conventions for that country 
             when interpreting ambiguous dates like 05/07.
@@ -136,7 +136,7 @@ class HikingScraper:
 
             - If any information, except event name, is missing, set its value to null.
             - If event name is missing, return the first 5 words of the announcement as event name.
-            - If the event date lacks a year, default it to 2026.
+            - If the event date lacks a year, default it to {date.today().year}.
             - If the link contains only the relative path to the event's details page, do not try to figure out the full path.
             - If the announcement describes a repeating event with same title and other info but different dates, return a list of JSON objects, where each object has the above-defined format.
             - Ensure the output is valid JSON with correctly formatted values.
@@ -158,7 +158,7 @@ class HikingScraper:
 
         - event_name: The name of the hiking event.
         - start_date: The event's start date in YYYY-MM-DD format. 
-        If the year is not mentioned clearly, assume the year is 2026.
+        If the year is not mentioned clearly, assume the year is {date.today().year}.
         Note: This announcement is from a club based in {country}. 
         Please use the standard date formatting conventions for that country 
         when interpreting ambiguous dates like 05/07.
@@ -184,7 +184,7 @@ class HikingScraper:
 
         If any information, except event name, is missing, set its value to null.
         If event name is missing return the first 5 words of the announcement as event name.
-        If the event date lacks a year, default it to the current year.
+        If the event date lacks a year, default it to {date.today().year}.
         If the link contains only the relative path to the event's details page,
         do not try to figure out the full path, just return the relative path.
         If the announcement describes multiple events with the same title but different dates, 
@@ -243,7 +243,7 @@ class HikingScraper:
                 end_date = start_date
         except:
             return
-        if item["hiking_club_id"] in [36, 148, 132]:
+        if item.get('infer_year') or item["hiking_club_id"] in [36, 148, 132]:
             if start_date.month < date.today().month:
                 start_date = start_date.replace(year=date.today().year + 1)
                 end_date = end_date.replace(year=date.today().year + 1)

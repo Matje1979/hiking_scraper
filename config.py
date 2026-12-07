@@ -380,7 +380,8 @@ BELGRADE_HIKING_CLUBS = [
         'base_url':'https://zeleznicar1948.rs/',
         'url':'https://zeleznicar1948.rs/',
         'event_css': '.frhd__post-block-article',
-        'detail_css': ''
+        'detail_css': '',
+        'infer_year': True,  # dates have no year; roll over to next year when the month has passed
     },
     {
         'country': 'Serbia',
@@ -408,7 +409,8 @@ BELGRADE_HIKING_CLUBS = [
         'base_url':'https://www.pkbalkan.org/',
         'url':'https://www.pkbalkan.org/akcije/',
         'event_css': '.maso-item',
-        'detail_css': ''
+        'detail_css': '',
+        'infer_year': True,
     },
     {
         'country': 'Serbia',
@@ -1045,35 +1047,36 @@ SAN_DIEGO_HIKING_CLUBS = [
 ]
 
 LOS_ANGELES_HIKING_CLUBS = [
+    # {
+    #     'country': 'United States',
+    #     'location_id': 847,  # TODO: assign after DB insert (Los Angeles)
+    #     'multipage': True,
+    #     'paginator_strategy': 'page_links',
+    #     'paginator_selector': 'https://www.sierraclub.org/angeles/outings-events-schedule-activities?page=',
+    #     'hiking_club_name': 'Sierra Club Angeles Chapter',
+    #     'hiking_club_id': 50,  # TODO: assign after DB insert
+    #     'base_url': 'https://www.sierraclub.org',
+    #     'url': 'https://www.sierraclub.org/angeles/outings-events-schedule-activities',
+    #     'event_css': 'table.views-table tbody tr',
+    #     'detail_css': '',
+    #     # Notes: Drupal 10 site. Schedule of Activities page lists upcoming outings
+    #     # in a views table. Each <tr> in tbody is one outing row with date, activity
+    #     # name, sponsor section, leader, and difficulty. Pagination via ?page= param.
+    #     # Events open to members and non-members; some require waiver sign-off.
+    #     # The Sierra Club page may require additional headers or session handling —
+    #     # test with a real request before deploying (returned 403 on some fetch attempts).
+    # },
     {
         'country': 'United States',
-        'location_id': 847,  # TODO: assign after DB insert (Los Angeles)
-        'multipage': True,
-        'paginator_strategy': 'page_links',
-        'paginator_selector': 'https://www.sierraclub.org/angeles/outings-events-schedule-activities?page=',
-        'hiking_club_name': 'Sierra Club Angeles Chapter',
-        'hiking_club_id': None,  # TODO: assign after DB insert
-        'base_url': 'https://www.sierraclub.org',
-        'url': 'https://www.sierraclub.org/angeles/outings-events-schedule-activities',
-        'event_css': 'table.views-table tbody tr',
-        'detail_css': '',
-        # Notes: Drupal 10 site. Schedule of Activities page lists upcoming outings
-        # in a views table. Each <tr> in tbody is one outing row with date, activity
-        # name, sponsor section, leader, and difficulty. Pagination via ?page= param.
-        # Events open to members and non-members; some require waiver sign-off.
-        # The Sierra Club page may require additional headers or session handling —
-        # test with a real request before deploying (returned 403 on some fetch attempts).
-    },
-    {
-        'country': 'United States',
-        'location_id': 847,  # TODO: assign after DB insert (Los Angeles)
+        'location_id': 808,  # TODO: assign after DB insert (Los Angeles)
         'multipage': False,
         'paginator_strategy': None,
         'paginator_selector': None,
         'hiking_club_name': 'Great Outdoors Los Angeles',
-        'hiking_club_id': None,  # TODO: assign after DB insert
-        'base_url': 'https://greatoutdoorsla.org',
-        'url': 'https://greatoutdoorsla.org/la-events',
+        'hiking_club_id': 1793,  # TODO: assign after DB insert
+        # greatoutdoorsla.org/la-events redirects to the chapter home page (no .boxesListItem cards), so use the real address.
+        'base_url': 'https://www.greatoutdoors.org',
+        'url': 'https://www.greatoutdoors.org/la-events',
         'event_css': '.boxesListItem',
         'detail_css': '',
         'link_skip_patterns': ['/Registration', '/Attendees', 'javascript:'],
@@ -1758,6 +1761,7 @@ NEW_YORK_CITY_CLUBS = [
         'event_css': '.post-entry .section',
         'detail_css': '',
         'link_fallback': True,
+        'infer_year': True,  # dates shown without a year
     },
     {
         'country': 'United States',
@@ -1776,8 +1780,45 @@ NEW_YORK_CITY_CLUBS = [
         'detail_css': '',
         'link_fallback': True,
     },
+    {
+        'country': 'United States',
+        'location_id': 807,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'NYC Parks - Urban Park Rangers',
+        'hiking_club_id': 1792,
+        'base_url': 'https://www.nycgovparks.org',
+        'url': 'https://www.nycgovparks.org/events/hiking',
+        # Checked on the live page: one div.event per event (title link is relative, e.g. /events/2026/12/06/<slug>).
+        # The Hiking category fits on one page (42 events). Almost all are led by NYC Parks' Urban Park Rangers, and include
+        # birding, tree ID and craft programs. Dates show without a year ("Dec 6"). Cancelled events keep a "CANCELED:" title.
+        # Other categories use the same markup and paginate as /events/<category>/p2: /events/urbanparkrangers (139 events, 50 a page).
+        'event_css': 'div.event',
+        'detail_css': '',
+        'infer_year': True,  # dates shown without a year
+    },
     # Not added: AMC New York-North Jersey (events live in the JS-rendered AMC Outdoors Connector app, activities.outdoors.org),
     # Sierra Club NYC Group (sierraclub.org blocks automated requests with Imperva "Error 16").
+]
+
+WESTERN_NEW_YORK_CLUBS = [
+    {
+        'country': 'United States',
+        'location_id': None,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'Outside Chronicles',
+        'hiking_club_id': None,
+        'base_url': 'https://outsidechronicles.com',
+        'url': 'https://outsidechronicles.com/events/',
+        # Checked on the live page: WordPress "Eventin" plugin, one div.etn-event-item per event card (4 on the page, no pagination).
+        # Dates include the year ("December 23, 2026"); the title link is absolute. Based in Hamburg NY, events around Buffalo
+        # (Trillium Nature Center / Beaver Meadow, East Aurora), so this is not New York City.
+        'event_css': 'div.etn-event-item',
+        'detail_css': '',
+    },
 ]
 
 # CONFIG_DATA = BELGRADE_HIKING_CLUBS
@@ -1794,9 +1835,9 @@ NEW_YORK_CITY_CLUBS = [
 # CONFIG_DATA += PARIS_HIKING_CLUBS
 # CONFIG_DATA += BUDAPEST_HIKING_CLUBS
 # CONFIG_DATA += RIO_HIKING_CLUBS
-# CONFIG_DATA += LOS_ANGELES_HIKING_CLUBS
+CONFIG_DATA = LOS_ANGELES_HIKING_CLUBS
 # CONFIG_DATA += SAN_FRANCISCO_HIKING_CLUBS
 # CONFIG_DATA += SACRAMENTO_HIKING_CLUBS
 # CONFIG_DATA += LEEDS_HIKING_CLUBS
-CONFIG_DATA = NEW_YORK_CITY_CLUBS
+# CONFIG_DATA += NEW_YORK_CITY_CLUBS
 # # enable once location_id, hiking_club_id and selectors are set
