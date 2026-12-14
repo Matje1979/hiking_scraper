@@ -49,7 +49,10 @@ class HikingScraper:
                 "type": "json_object"
             },
             temperature=0,  # Set to 0 for deterministic output
-            max_tokens=4000,
+            # deepseek-v4 models think by default and the hidden reasoning counts against max_tokens. With 4000, some rows
+            # used it all on reasoning and the JSON answer came back empty (finish_reason "length"). Thinking stays on because
+            # dates must be right; the larger budget leaves room for the answer.
+            max_tokens=16000,
             top_p=1,
             frequency_penalty=0,
             presence_penalty=0,
@@ -59,7 +62,8 @@ class HikingScraper:
         finish_reason = response.choices[0].finish_reason
         raw = response.choices[0].message.content
         if finish_reason == "length":
-            print(f"Warning: LLM response was truncated (hit max_tokens)")
+            usage = getattr(response, "usage", None)
+            print(f"Warning: LLM response was truncated (hit max_tokens). usage={usage}")
         if not raw or not raw.strip():
             print(f"LLM returned empty response. Finish reason: {response.choices[0].finish_reason}")
             return {"events": []}
@@ -252,6 +256,11 @@ class HikingScraper:
             exact_date = start_date
         else:
             exact_date = event_dict['start_date']
+
+        # Date sanity checks: a wrong date is worse than a missing event.
+        if end_date < start_date:
+            print(f"Skipping '{event_dict.get('event_name')}': end date {end_date.date()} is before start date {start_date.date()}")
+            return None
 
         diff_delta = end_date - start_date
         diff = diff_delta.days

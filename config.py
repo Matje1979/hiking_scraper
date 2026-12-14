@@ -1821,6 +1821,244 @@ WESTERN_NEW_YORK_CLUBS = [
     },
 ]
 
+# Only Istanbul clubs are active. Clubs in other Turkish cities (Ankara, Izmir, Antalya, Bursa, Mugla) are commented out.
+# Name kept as requested; likely meant ISTANBUL_HIKING_CLUBS.
+# All sites checked 2026-12-14 in a browser; selectors checked against the raw server HTML (no JavaScript needed).
+INSTANBUL_HIKING_CLUBS = [
+    # --- Istanbul ---
+    {
+        'country': 'Turkey',
+        'location_id': 906,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'İstanbul Doğa Sporları Kulübü',
+        'hiking_club_name_en': 'Istanbul Nature Sports Club',
+        'hiking_club_id': 1796,
+        'base_url': 'https://www.istanbuldoga.net/',  # trailing slash: event links are relative without one (etkinlik_5261.py)
+        'url': 'https://www.istanbuldoga.net/liste.py',
+        # istanbuldoga.com is the club site; its program and registrations live on istanbuldoga.net.
+        # liste.py is a server-rendered table, one row per event (28 rows, 14.12.2026 to 22.04.2027),
+        # columns: date + weekday, event no + title, leader, limit, remaining, price, difficulty.
+        # Mixes hikes with bouldering practice, bike tours and social events. Rechecked 2026-12-14: every row is an event with a
+        # relative link (etkinlik_5253.py), but the table also holds non-hike rows: a general assembly notice and club merchandise
+        # (T-shirts, buffs, ponchos) all dated 25.01.2027. CSS can't tell those apart. The browser shows 25 rows (DataTables paging);
+        # the raw HTML that the scraper reads has all 28.
+        'event_css': 'table tbody tr',
+        # Drop the Limit / Kalan / Yedek count columns. Their run-together numbers ("1260Ücretsiz17") made the LLM loop
+        # until max_tokens on some rows. Kept: date, no + title, leader, price, difficulty.
+        'css_exclude': ['td:nth-of-type(n+4):nth-of-type(-n+6)'],  # columns 4-6, one selector so removal doesn't shift them
+        'detail_css': '',
+        'link_fallback': True,
+    },
+    {
+        'country': 'Turkey',
+        'location_id': 906,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'TrekinTurkey',
+        'hiking_club_id': 1795,
+        'base_url': 'https://www.trekinturkey.com',
+        'url': 'https://www.trekinturkey.com/',
+        # Events section (#events) on the homepage: 24 cards, 24.12.2026 to 2.8.2027. Title link is relative (event?r=655)
+        # and the title text also carries the date. Mixes trekking with theatre, dinners and trips abroad.
+        'event_css': '#events div.news-entry',
+        # The title carries the real date range ("NEPAL ... 20-29.3.2027"). The separate date line under it is often wrong
+        # (Nepal shows 20.2.2027, Gümüşhane 12.6.2027 for 19-22.6, Cambodia "6..2.2027"), so it is removed to keep it from
+        # competing with the title. One title has a range across the new year: "31.12-3.1.2027" (starts 2026-12-31).
+        'css_exclude': ['.news-date'],
+        'detail_css': '',
+    },
+    # Not added:
+    # Trekistanbul (trekistanbul.com): "Aktif Etkinlikler" page is empty; announcements go through a WhatsApp group.
+    # Istanbul Walking Meetup (meetup.com): 643 members, no upcoming or past events listed; event platform.
+    # InterNations Istanbul Trekking & Hiking Group (internations.org/activity-group/151): active (2,837 members, an event on
+    #   20 December), but it is a members' networking platform and activity details need a login.
+    # Columbia Hike Society Türkiye is listed under Nationwide below (most events are around Istanbul).
+
+    # --- Ankara ---
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Ankyra Doğa Sporları Spor Kulübü',
+    #     'hiking_club_name_en': 'Ankyra Nature Sports Club',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://ankyradogasporlari.com',
+    #     'url': 'https://ankyradogasporlari.com/etkinlikler',
+    #     # One a.event-card per event linking to /etkinlik/<id>. Only 2 upcoming events today (14 Dec climbing practice
+    #     # in the "next activity" hero, 18 Jan 2027 winter course in the list), so the raw HTML had a single card.
+    #     # Card date shows day + short month ("18 OCA"); some cards add the year. Past events: /gecmis_etkinlikler.
+    #     'event_css': 'a.event-card',
+    #     'detail_css': '',
+    #     'infer_year': True,
+    # },
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Hacettepe Üniversitesi Doğada Yürüyüş Topluluğu',
+    #     'hiking_club_name_en': 'Hacettepe University Nature Walking Community',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://topluluklar.hacettepe.edu.tr',
+    #     'url': 'https://topluluklar.hacettepe.edu.tr/topluluklar/dogada-yuruyus-toplulugu',
+    #     # Student club, hikes most Sundays in term time. Two tabs (Gelecek / Geçmiş) of a.list-group-item rows,
+    #     # "13.12.2026 Çamlıdere - Aluç Dağı Yürüyüşü Bitti". Today 0 upcoming and 18 past rows, all in 2026.
+    #     'event_css': 'div.list-group a.list-group-item',
+    #     'detail_css': '',
+    # },
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Başkent Dağcılık ve Doğa Sporları Spor Kulübü',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://baskentdagcilik.com',
+    #     'url': 'https://baskentdagcilik.com/',
+    #     'event_css': 'div.pagelayer-text p strong',
+    #     'detail_css': '',
+    #     # Notes: Active (weekly hikes and summits, latest 06 Dec 2026). WordPress + Pagelayer, events are free text
+    #     #        in <p><strong> lines on the homepage; some <strong> hold only a date or "Faaliyet Sorumlusu", so this
+    #     #        selector also picks up noise. /etkinlik-takvimi/ is two half-year text blocks. Needs custom parsing.
+    # },
+
+    # --- Izmir ---
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'İzmir Dağcılık ve Doğa Sporları İhtisas Spor Kulübü (İDADİK)',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://idadik.org',
+    #     'url': 'https://idadik.org/etkinlik-programi/',
+    #     # WordPress + Elementor loop grid, one div.e-loop-item per event (3 today: 13, 16, 27 Dec 2026), date as 2026-12-27.
+    #     # Some items are monthly programmes rather than single hikes.
+    #     'event_css': 'div.e-loop-item',
+    #     'detail_css': '',
+    # },
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Zirve Dağcılık İhtisas Spor Kulübü',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://zirvedagcilik.com',
+    #     'url': 'https://zirvedagcilik.com/category/faaliyetlerimiz/doga-yuruyusleri/',
+    #     # WordPress blog category, 10 article.mh-loop-item per page. The shown date is the post date; the hike date is in
+    #     # the excerpt ("Tarih : 13 ARALIK 2026"). Mountain climbs are a separate category: /category/dag-programlari/.
+    #     'event_css': 'article.mh-loop-item',
+    #     'detail_css': '',
+    # },
+
+    # --- Antalya ---
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Toroslar Doğa Sporları Spor Kulübü (TODOSK)',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://todosk.com',
+    #     'url': 'https://todosk.com/konu/yuruyus/',
+    #     # WordPress category of hike announcements, 10 article.item per page; hike date is in the title "(08 KASIM 2026)".
+    #     # Newest post here is for 8 Nov 2026; December hikes appear only in the quarterly programme post
+    #     # (/3-aylik-program/ekim-kasim-aralik-2026/). Other categories: /konu/dagcilik/, /konu/kaya-tirmanisi/.
+    #     'event_css': 'article.item',
+    #     'detail_css': '',
+    # },
+    # Not added: Antalya Dağcılık ve Doğa Sporları Kulübü (addk.org.tr): event list is empty (JavaScript listing plugin),
+    #   card texts are template placeholders, last page update 2023-02-20. Looks inactive.
+    # Not added: Culture Routes Society (cultureroutesinturkey.com): NGO that maintains long-distance trails (Lycian Way),
+    #   only a news blog, occasional project walks (latest 22 Oct 2026). Not a club event list.
+
+    # --- Bursa ---
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Yeşil Bursa Dağcılık İhtisas Spor Kulübü (YEBUDAK)',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://yebudak.org.tr',
+    #     'url': 'https://yebudak.org.tr/faaliyetler.php',
+    #     # Tailwind cards, 12 per page, newest first (20 Dec 2026 "Kayıt Açık" down to 18 Oct 2026 "Tamamlandı").
+    #     # Page 2 at faaliyetler.php?&page=2 (23 events in total). Link is faaliyet.php?slug=...
+    #     'event_css': 'div.grid > div.rounded-xl.flex-col',
+    #     'detail_css': '',
+    # },
+    # Not added: BUDAK (budak.org.tr): real Bursa mountaineering club but the site is barely updated, newest activity
+    #   post 18/11/2025 and the one before is from 2020. Programme is a Google Doc.
+
+    # --- Mugla ---
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Milas Dağcılık ve Doğa Sporları Kulübü',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://www.milasdagcilik.com',
+    #     'url': 'https://www.milasdagcilik.com/etkinlikler',
+    #     # One a.etkinlik-item per event under "Geçmiş Etkinlikler" (latest 06 Aralık 2026), date badge with day, month, year.
+    #     'event_css': 'div.etkinlik-list a.etkinlik-item',
+    #     'detail_css': '',
+    # },
+    # {
+    #     'country': 'Turkey',
+    #     'location_id': None,
+    #     'multipage': False,
+    #     'paginator_strategy': None,
+    #     'paginator_selector': None,
+    #     'hiking_club_name': 'Doğaya Kaçış Doğa Sporları ve Sağlıklı Yaşam Derneği',
+    #     'hiking_club_name_en': 'Doğaya Kaçış (Fethiye)',
+    #     'hiking_club_id': None,
+    #     'base_url': 'https://dogayakacisdernegi.org.tr',
+    #     'url': 'https://dogayakacisdernegi.org.tr/etkinlikler/',
+    #     # The listed URL (estk.org) is only a volunteer ad; this is the association's own site. Free guided hikes around
+    #     # Fethiye, Dalyan, Köyceğiz. One article.dk-kart per upcoming event (2 today: 16 and 25 Dec), date shown as "16 ARA".
+    #     'event_css': 'article.dk-kart',
+    #     'detail_css': '',
+    #     'infer_year': True,
+    # },
+
+    # --- Nationwide ---
+    {
+        'country': 'Turkey',
+        'location_id': 906,
+        'multipage': False,
+        'paginator_strategy': None,
+        'paginator_selector': None,
+        'hiking_club_name': 'Columbia Hike Society Türkiye',
+        'hiking_club_id': 1794,
+        'base_url': 'https://www.columbiahikesociety.com.tr',
+        'url': 'https://www.columbiahikesociety.com.tr/etkinlik-takvimi',
+        # Brand-run, nationwide, but most events are in Istanbul (a few in Kocaeli, Balıkesir, Tekirdağ, Ankara). Year tabs (#pills-2024/2025/2026)
+        # with month accordions, all in the HTML (35 cards). The server marks the current year's tab "show active", so .tab-pane.active
+        # keeps only that year (16 cards today) and moves on by itself when a new year's tab appears.
+        # Card text has the full date ("24 Ocak 2026, Cumartesi"), place, level, distance and elevation.
+        'event_css': 'div.tab-pane.active div.accordion-body div.col.mb-5',
+        'css_exclude': ['div[style*="margin-top"]'],  # "Kaydol" / "Daha Fazla Bilgi Al" buttons
+        'link_skip_patterns': ['/kayit/'],  # registration link; the title link /etkinlik/<slug> is kept
+        'detail_css': '',
+    },
+    # Not added: Türkiye Dağcılık Federasyonu (tdf.tr): national federation, not a club. Site has news and announcements;
+    #   /faaliyet-programi/ is one text page, "Yaklaşan Faaliyetler" was empty. Useful as a club directory for discovery.
+]
+
 CONFIG_DATA = BELGRADE_HIKING_CLUBS
 CONFIG_DATA += NS_HIKING_CLUBS
 CONFIG_DATA += MANCHESTER_HIKING_CLUBS_CONFIG
@@ -1841,3 +2079,4 @@ CONFIG_DATA += LOS_ANGELES_HIKING_CLUBS
 CONFIG_DATA += LEEDS_HIKING_CLUBS
 CONFIG_DATA += NEW_YORK_CITY_CLUBS
 # # enable once location_id, hiking_club_id and selectors are set
+CONFIG_DATA += INSTANBUL_HIKING_CLUBS  # enable once location_id and hiking_club_id are set
